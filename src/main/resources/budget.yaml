@@ -1,0 +1,88 @@
+openapi: 3.0.3
+info:
+  title: Budget Service API
+  version: 1.0.0
+servers:
+  - url: http://localhost:9090
+paths:
+  /budgets:
+    get:
+      summary: Get all budgets
+      responses:
+        '200':
+          description: List of budgets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Budget'
+    post:
+      summary: Create a new budget
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BudgetRequest'
+      responses:
+        '201':
+          description: Successfully created budget
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+  /budgets/{id}:
+    get:
+      summary: Get budget by ID
+      parameters:
+        - name: id
+          in: path
+          description: Budget ID
+          required: true
+          schema:
+            type: integer
+      responses:
+        '200':
+          description: Budget object
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Budget'
+        '404':
+          description: Budget not found
+components:
+  schemas:
+    Budget:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        userId:
+          type: integer
+          example: 101
+        category:
+          type: string
+          example: Groceries
+        amount:
+          type: number
+          format: double
+          example: 500.00
+    BudgetRequest:
+      type: object
+      required:
+        - userId
+        - category
+        - amount
+      properties:
+        userId:
+          type: integer
+          example: 101
+        category:
+          type: string
+          example: Groceries
+        amount:
+          type: number
+          format: double
+          example: 500.00
